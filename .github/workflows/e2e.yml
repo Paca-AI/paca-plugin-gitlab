@@ -15,7 +15,4 @@ concurrency:
 
 jobs:
   e2e:
-    uses: Paca-AI/paca/.github/workflows/plugin-e2e.yml@feat/plugin-e2e
-    with:
-      # Temporary, until Paca-AI/paca#1127 is merged: then use @master and drop this.
-      paca-ref: feat/plugin-e2e
+    uses: Paca-AI/paca/.github/workflows/plugin-e2e.yml@master
