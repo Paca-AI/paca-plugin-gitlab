@@ -1,0 +1,16 @@
+# A fake GitLab API for the specs. The plugin only ever calls gitlab.com,
+# so on the stack's "external" network that name is this container, serving
+# HTTPS with the e2e certificate.
+services:
+  fake-gitlab:
+    image: oven/bun:1.2.23-alpine
+    command: ["bun", "/app/fake-gitlab.ts"]
+    volumes:
+      - ${PLUGIN_E2E_DIR}/fake-gitlab.ts:/app/fake-gitlab.ts:ro
+      - ${E2E_CERT_DIR}:/certs:ro
+    ports:
+      # Where the specs read the webhooks Paca registered.
+      - "127.0.0.1:9448:8080"
+    networks:
+      e2e-external:
+        aliases: [gitlab.com]
